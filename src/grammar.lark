@@ -1,0 +1,26 @@
+start: statement* value
+statement: "set" NAME "=" value
+?value: number
+      | array
+      | dict
+      | const_ref
+      | eval_expr
+number: NUMBER
+const_ref: NAME
+array: "<<" [value ("," value)* [","]] ">>"
+dict: "{" (entry ".")* "}"
+entry: NAME "->" value
+eval_expr: "?(" postfix_item+ ")"
+?postfix_item: p_num | p_name | p_add | p_len | p_concat
+p_num: NUMBER
+p_name: NAME
+p_add: "+"
+p_len: "len()"
+p_concat: "concat()"
+NAME: /(?!(?:set)\b)[a-z][a-z0-9_]*/
+NUMBER: /[+-]?(?:[1-9][0-9]*|0)(?![0-9])/
+COMMENT: /"[^\n]*/
+MULTILINE: /(?s)=begin.*?=cut/
+%ignore COMMENT
+%ignore MULTILINE
+%ignore /[ \t\r\n]+/
